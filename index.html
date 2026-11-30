@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouse CCTV &amp; Network Infrastructure Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-camera" aria-hidden="true"></div>
+
+  <div class="app-shell no-print">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Delhivery Warehouse Security &amp; CCTV</p>
+        <h1>Network Infrastructure Calculator</h1>
+      </div>
+      <div class="topbar-meta">
+        <span class="badge badge-muted">10 ft Mount Height</span>
+      </div>
+    </header>
+
+    <nav class="stepper" aria-label="Calculator Steps">
+      <button type="button" class="step-tab active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label">Zone Ratios &amp; Item Types</span>
+      </button>
+      <button type="button" class="step-tab locked" data-step="2" disabled>
+        <span class="step-num">2</span>
+        <span class="step-label">Area &amp; Zones</span>
+      </button>
+      <button type="button" class="step-tab locked" data-step="3" disabled>
+        <span class="step-num">3</span>
+        <span class="step-label">Aisles (15 m Rule)</span>
+      </button>
+      <button type="button" class="step-tab locked" data-step="4" disabled>
+        <span class="step-num">4</span>
+        <span class="step-label">Rooms &amp; Floor</span>
+      </button>
+      <button type="button" class="step-tab locked" data-step="5" disabled>
+        <span class="step-num">5</span>
+        <span class="step-label">Video &amp; HDD</span>
+      </button>
+      <button type="button" class="step-tab locked" data-step="6" disabled>
+        <span class="step-num">6</span>
+        <span class="step-label">BOM Summary</span>
+      </button>
+    </nav>
+
+    <main class="card">
+      <!-- STEP 1: Per-Unit Camera Ratios & Item Types (NIC Data) -->
+      <section class="step-page active" data-step-page="1">
+        <div class="step-header">
+          <h2>Step 1: Camera Ratios &amp; Item Types</h2>
+          <p>Set camera counts per zone unit and select Camera, PoE Switch, and NVR item types from <strong>NIC data</strong>.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="camsPerGate">Cameras per Gate</label>
+            <input id="camsPerGate" type="number" min="0" step="1" value="1" />
+            <small>Entry/exit gate coverage</small>
+          </div>
+
+          <div class="field">
+            <label for="camsPerDock">Cameras per Dock</label>
+            <input id="camsPerDock" type="number" min="0" step="1" value="2" />
+            <small>Loading/unloading bay coverage</small>
+          </div>
+
+          <div class="field">
+            <label for="camsPerTable">Cameras per Packing Table</label>
+            <input id="camsPerTable" type="number" min="0" step="1" value="1" />
+            <small>Packing station monitoring</small>
+          </div>
+        </div>
+
+        <div class="poe-box">
+          <div class="field">
+            <label for="cameraItemTypeSelect">Camera Item Type (NIC Data)</label>
+            <select id="cameraItemTypeSelect" class="select-input"></select>
+            <small id="cameraItemTypeHint">Loading camera item type specs...</small>
+          </div>
+        </div>
+
+        <div class="poe-box">
+          <div class="field">
+            <label for="switchItemTypeSelect">PoE Switch Item Type (NIC Data)</label>
+            <select id="switchItemTypeSelect" class="select-input"></select>
+            <small id="switchItemTypeHint">Loading PoE switch item type specs...</small>
+          </div>
+        </div>
+
+        <div class="poe-box">
+          <div class="field">
+            <label for="nvrItemTypeSelect">NVR Item Type (NIC Data)</label>
+            <select id="nvrItemTypeSelect" class="select-input"></select>
+            <small id="nvrItemTypeHint">Loading NVR channel specs...</small>
+          </div>
+        </div>
+
+        <div id="step1Error" class="alert alert-error hidden" role="alert"></div>
+      </section>
+
+      <!-- STEP 2: Total Warehouse Area & Operational Counts -->
+      <section class="step-page" data-step-page="2">
+        <div class="step-header">
+          <h2>Step 2: Warehouse Area &amp; Zone Counts</h2>
+          <p>Enter total warehouse floor area, pallet area in sq. ft. (1 set of 3 cameras per 4,000 sq. ft.), and counts for gates, docks, and packing tables.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="totalAreaSqft">Total Warehouse Area (sq. ft.)</label>
+            <input id="totalAreaSqft" type="number" min="100" step="50" value="5000" />
+            <small id="sparePreview">Spare cable allowance: 500m (10 × 50m per 500 sq. ft.)</small>
+          </div>
+
+          <div class="field">
+            <label for="palletAreaSqft">Pallet Area (sq. ft.)</label>
+            <input id="palletAreaSqft" type="number" min="0" step="100" value="0" />
+            <small id="palletAreaHint">0 sq. ft. → 0 set(s) × 3 cameras = 0 camera(s) (4,000 sq. ft./set)</small>
+          </div>
+
+          <div class="field">
+            <label for="totalGates">Total Gates</label>
+            <input id="totalGates" type="number" min="0" step="1" value="1" />
+            <small>Total gates in facility</small>
+          </div>
+
+          <div class="field">
+            <label for="totalDocks">Total Docks</label>
+            <input id="totalDocks" type="number" min="0" step="1" value="3" />
+            <small>Total loading/unloading docks</small>
+          </div>
+
+          <div class="field">
+            <label for="totalTables">Total Packing Tables</label>
+            <input id="totalTables" type="number" min="0" step="1" value="2" />
+            <small>Total packing tables on floor</small>
+          </div>
+        </div>
+
+        <div id="step2Error" class="alert alert-error hidden" role="alert"></div>
+      </section>
+
+      <!-- STEP 3: Aisles & 15 m Rule -->
+      <section class="step-page" data-step-page="3">
+        <div class="step-header">
+          <h2>Step 3: Aisles Breakdown (15 m Rule)</h2>
+          <p>Add aisle groups with <strong>Count of Aisles</strong> and <strong>Length of Aisles (m)</strong>. Assigns <strong>1 camera per 15 m</strong> per aisle (rounded up per aisle).</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="aisleCountInput">Count of Aisles</label>
+            <input id="aisleCountInput" type="number" min="1" step="1" value="1" />
+            <small>Number of aisles in this group</small>
+          </div>
+
+          <div class="field">
+            <label for="aisleLengthMetersInput">Length of Aisles (m)</label>
+            <input id="aisleLengthMetersInput" type="number" min="1" step="1" value="30" />
+            <small id="aisleLengthPreview">30 m → 2 camera(s) per aisle (1 cam / 15 m)</small>
+          </div>
+
+          <div class="field">
+            <label>Add Aisle Group</label>
+            <button type="button" id="addAisleGroupBtn" class="btn btn-primary">Add</button>
+            <small>Appends group to aisle calculation</small>
+          </div>
+        </div>
+
+        <div class="panel field-row-spaced">
+          <h3>Added Aisle Groups</h3>
+          <ul id="aisleGroupsList" class="breakdown-list"></ul>
+        </div>
+
+        <div class="kpi-grid kpi-grid-three field-row-spaced">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Aisles</span>
+            <strong id="aisleTotalCountKpi" class="kpi-value">0</strong>
+            <span class="kpi-sub">Across all groups</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Aisle Length</span>
+            <strong id="aisleTotalLengthKpi" class="kpi-value">0 m</strong>
+            <span class="kpi-sub">Combined length</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Aisle Cameras</span>
+            <strong id="aisleTotalCamsKpi" class="kpi-value">0</strong>
+            <span class="kpi-sub">Assigned to aisles</span>
+          </div>
+        </div>
+
+        <div id="aisleError" class="alert alert-error hidden" role="alert"></div>
+      </section>
+
+      <!-- STEP 4: Rooms & Open Floor Area -->
+      <section class="step-page" data-step-page="4">
+        <div class="step-header">
+          <h2>Step 4: Rooms &amp; Open Floor Coverage</h2>
+          <p><strong>Small</strong> rooms get <strong>1 camera</strong>; <strong>Medium</strong> rooms get <strong>2 cameras</strong>; <strong>Large</strong> rooms use your custom camera count.</p>
+        </div>
+
+        <div class="toggle-row">
+          <span>Are there any rooms in the warehouse?</span>
+          <div class="segmented">
+            <button type="button" id="roomsYesBtn" class="seg-btn active">Yes</button>
+            <button type="button" id="roomsNoBtn" class="seg-btn">No</button>
+          </div>
+        </div>
+
+        <div id="roomInputs">
+          <div class="grid-3">
+            <div class="field">
+              <label for="roomNameInput">Room Name</label>
+              <input id="roomNameInput" type="text" placeholder="e.g. Server Room / Ops Office" />
+              <small>Identifier for this room</small>
+            </div>
+
+            <div class="field">
+              <label for="roomSizeSelect">Room Size</label>
+              <select id="roomSizeSelect" class="select-input">
+                <option value="small">Small (1 Camera)</option>
+                <option value="medium">Medium (2 Cameras)</option>
+                <option value="large">Large (Custom Cameras)</option>
+              </select>
+              <small id="roomSizeHint">Small room assigns 1 camera automatically</small>
+            </div>
+
+            <div class="field">
+              <label>Add Room</label>
+              <button type="button" id="addRoomBtn" class="btn btn-primary">Add</button>
+              <small>Appends room to list</small>
+            </div>
+          </div>
+
+          <div id="largeRoomCamsField" class="poe-box field-row-spaced hidden">
+            <div class="field">
+              <label for="largeRoomCamsInput">Cameras Required in Large Room</label>
+              <input id="largeRoomCamsInput" type="number" min="1" step="1" value="3" />
+              <small>Specify exact number of cameras needed for this large room</small>
+            </div>
+          </div>
+
+          <div class="panel field-row-spaced">
+            <h3>Added Rooms</h3>
+            <ul id="addedRoomsList" class="breakdown-list"></ul>
+          </div>
+        </div>
+
+        <div id="step4Error" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="toggle-row field-row-spaced">
+          <div>
+            <span>Include general open/common floor cameras from total area?</span>
+            <small id="openAreaHint" class="block-hint">Estimates cameras on remaining floor area outside dedicated zones.</small>
+          </div>
+          <div class="segmented">
+            <button type="button" id="openAreaYesBtn" class="seg-btn">Yes</button>
+            <button type="button" id="openAreaNoBtn" class="seg-btn active">No</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: Video Parameters & Minimum HDD Requirement -->
+      <section class="step-page" data-step-page="5">
+        <div class="step-header">
+          <h2>Step 5: Video Parameters &amp; Minimum HDD Requirement</h2>
+          <p>Select resolution and retention days (24/7 continuous recording at default <strong>20 FPS</strong>, <strong>1024 kbps</strong> base at 2MP, and <strong>H.265</strong>).</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="videoResolution">Resolution</label>
+            <select id="videoResolution" class="select-input">
+              <option value="1280x720">1280×720 (1MP)</option>
+              <option value="1080x1920" selected>1080×1920 (2MP)</option>
+              <option value="2560x1440">2560×1440 (4MP)</option>
+            </select>
+            <small id="resolutionHint">1080×1920 (2MP) · 20 FPS · 1024 kbps · H.265</small>
+          </div>
+
+          <div class="field">
+            <label for="retentionDays">Desired Retention Period (Days)</label>
+            <input id="retentionDays" type="number" min="1" max="365" step="1" value="30" />
+            <small>How many days of 24/7 footage must be stored before overwrite</small>
+          </div>
+        </div>
+
+        <div class="poe-box field-row-spaced">
+          <div class="preset-group" role="group" aria-label="Retention Period Presets">
+            <span class="preset-title">Retention Presets:</span>
+            <button type="button" class="retention-preset-btn" data-days="7">7 Days</button>
+            <button type="button" class="retention-preset-btn" data-days="15">15 Days</button>
+            <button type="button" class="retention-preset-btn active" data-days="30">30 Days</button>
+            <button type="button" class="retention-preset-btn" data-days="60">60 Days</button>
+            <button type="button" class="retention-preset-btn" data-days="90">90 Days</button>
+          </div>
+          <div class="calc-controls">
+            <button type="button" id="calculateHddBtn" class="btn btn-primary">Calculate</button>
+          </div>
+        </div>
+
+        <div id="calcStatusBanner" class="calc-status hidden" role="status"></div>
+
+        <div class="kpi-grid kpi-grid-three">
+          <div class="kpi-card">
+            <span class="kpi-label">Active Cameras</span>
+            <strong id="hddCamCount" class="kpi-value">0</strong>
+            <span class="kpi-sub">From Steps 2–4</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Daily Storage</span>
+            <strong id="hddDailyGb" class="kpi-value">0 GB/day</strong>
+            <span id="hddRetentionSub" class="kpi-sub">Over 30 days</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Minimum HDD Req.</span>
+            <strong id="hddMinTb" class="kpi-value">0.00 TB</strong>
+            <span id="hddRawGbSub" class="kpi-sub">0 GB w/ 15% overhead</span>
+          </div>
+        </div>
+
+        <div id="step5Error" class="alert alert-error hidden" role="alert"></div>
+      </section>
+
+      <!-- STEP 6: Final Bill of Materials -->
+      <section class="step-page" data-step-page="6">
+        <div class="step-header bom-header">
+          <div>
+            <h2>Step 6: Final CCTV Setup &amp; Bill of Materials</h2>
+          </div>
+          <div class="actions">
+            <button type="button" id="downloadPdfBtn" class="btn btn-secondary">Download PDF</button>
+            <button type="button" id="printBomBtn" class="btn btn-secondary">Print / PDF</button>
+            <button type="button" id="resetBtn" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+
+        <div id="warningsContainer" class="warnings-stack"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Cameras</span>
+            <strong id="kpiCameras" class="kpi-value">0</strong>
+            <span id="kpiCameraSub" class="kpi-sub">4mm · 78° FoV</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">PoE Switches</span>
+            <strong id="kpiSwitches" class="kpi-value">0</strong>
+            <span id="kpiSwitchSub" class="kpi-sub">24-Port PoE</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">NVRs Required</span>
+            <strong id="kpiNvrs" class="kpi-value">0</strong>
+            <span id="kpiNvrSub" class="kpi-sub">16-Channel NVR</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Est. BOM Cost</span>
+            <strong id="kpiBomCost" class="kpi-value">₹0</strong>
+            <span id="kpiBomCostSub" class="kpi-sub">NIC data · Round up cost</span>
+          </div>
+        </div>
+
+        <div class="grid-2 bom-details">
+          <div class="panel">
+            <h3>Camera Breakdown by Zone</h3>
+            <ul id="cameraBreakdownList" class="breakdown-list"></ul>
+          </div>
+
+          <div class="panel">
+            <h3>Switch, NVR, HDD &amp; Cable Breakdown</h3>
+            <ul id="infraBreakdownList" class="breakdown-list"></ul>
+          </div>
+        </div>
+
+        <div class="panel field-row-spaced">
+          <h3>BOM Costing Summary (Round Up Cost — NIC Data)</h3>
+          <ul id="bomCostBreakdownList" class="breakdown-list"></ul>
+        </div>
+      </section>
+
+      <footer class="step-footer">
+        <button type="button" id="prevBtn" class="btn btn-secondary" disabled>Previous Step</button>
+        <span id="stepIndicator" class="step-indicator">Step 1 of 6</span>
+        <button type="button" id="nextBtn" class="btn btn-primary">Next Step</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Dedicated Single-Page A4 Print / PDF Sheet -->
+  <section id="a4PrintSheet" class="a4-sheet" aria-hidden="true"></section>
+
+  <script src="app.js"></script>
+</body>
+</html>
